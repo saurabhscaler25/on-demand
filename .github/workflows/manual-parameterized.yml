@@ -1,15 +1,15 @@
-name: Multi Environment
+name: Parameterized Manual Workflow
 
 on:
-  workflow_dispatch
+  workflow_dispatch:
     inputs:
       application_name:
-        description: "Enter the Application Name"
+        description: "Application Name"
         required: true
         type: string
-      
+
       run_validation:
-        description: "Enter Run Validation"
+        description: "Run Validation"
         required: true
         type: boolean
 
@@ -19,7 +19,6 @@ jobs:
 
     outputs:
       validation_status: ${{ steps.validation.outputs.validation_status }}
-
 
     steps:
       - name: Print Inputs
